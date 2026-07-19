@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Sell on Jupiter</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f5f5f5;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:400px;
+    margin:40px auto;
+    padding:20px;
+    border-radius:15px;
+}
+
+h1{
+    text-align:center;
+    color:#1a73e8;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    box-sizing:border-box;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+img{
+    width:100%;
+    margin-top:10px;
+    border-radius:10px;
+    display:none;
+}
+
+video{
+    width:100%;
+    margin-top:10px;
+    border-radius:10px;
+    display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Sell on Jupiter</h1>
+
+<input id="seller" placeholder="Seller name">
+
+<input id="phone" placeholder="Phone number">
+
+<input id="product" placeholder="Product name">
+
+<input id="price" placeholder="Price">
+
+<textarea id="description" placeholder="Product description"></textarea>
+
+<input type="file" id="media" accept="image/*,video/*">
+
+<img id="previewImage">
+
+<video id="previewVideo" controls></video>
+
+<button onclick="uploadProduct()">
+Upload Product
+</button>
+
+</div>
+
+<script>
+
+const mediaInput = document.getElementById("media");
+const previewImage = document.getElementById("previewImage");
+const previewVideo = document.getElementById("previewVideo");
+
+let mediaData = "";
+
+mediaInput.addEventListener("change", function(){
+
+const file = this.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+mediaData = e.target.result;
+
+if(file.type.startsWith("image")){
+previewImage.src = mediaData;
+previewImage.style.display = "block";
+previewVideo.style.display = "none";
+}else{
+previewVideo.src = mediaData;
+previewVideo.style.display = "block";
+previewImage.style.display = "none";
+}
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+window.uploadProduct = function(){
+    alert("Upload function started!");
+
+alert("Upload function started!");
+
+let product = {
+    seller: document.getElementById("seller").value,
+    phone: document.getElementById("phone").value,
+    name: document.getElementById("product").value,
+    price: document.getElementById("price").value,
+    description: document.getElementById("description").value
+};
+
+let products = JSON.parse(localStorage.getItem("jupiterProducts")) || [];
+
+products.push(product);
+
+localStorage.setItem("jupiterProducts", JSON.stringify(products));
+
+alert("Product uploaded successfully!");
+
+}
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+
+</html>
