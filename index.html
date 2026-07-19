@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Jupiter Marketplace</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    padding-bottom:80px;
+}
+
+
+header{
+    background:white;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#1a73e8;
+}
+
+
+.sell-btn{
+    background:#1a73e8;
+    color:white;
+    padding:10px 15px;
+    border-radius:20px;
+    text-decoration:none;
+}
+
+
+
+.search{
+    background:white;
+    padding:15px;
+}
+
+
+.search input{
+    width:90%;
+    padding:14px;
+    border-radius:25px;
+    border:1px solid #ccc;
+}
+
+
+
+.categories{
+    display:flex;
+    overflow-x:auto;
+    background:white;
+    padding:15px;
+}
+
+
+.category{
+    background:#eee;
+    padding:12px;
+    margin-right:10px;
+    border-radius:15px;
+}
+
+
+
+.welcome{
+    text-align:center;
+    padding:20px;
+}
+
+
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:15px;
+}
+
+
+
+.card{
+    background:white;
+    width:160px;
+    padding:15px;
+    border-radius:12px;
+}
+
+
+.price{
+    color:#1a73e8;
+    font-weight:bold;
+}
+
+
+.seller{
+    color:gray;
+    font-size:14px;
+}
+
+
+
+button{
+    background:#1a73e8;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:8px;
+}
+
+
+
+/* Bottom navigation */
+
+nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 0;
+}
+
+
+nav a{
+    text-decoration:none;
+    color:black;
+    font-size:13px;
+    text-align:center;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🚀 Jupiter
+</div>
+
+
+<a class="sell-btn" href="seller-upload.html">
+Sell
+</a>
+
+
+</header>
+
+
+
+
+<div class="search">
+
+<input placeholder="Search products on Jupiter">
+
+</div>
+
+
+
+
+<div class="categories">
+
+<div class="category">📱 Phones</div>
+
+<div class="category">👕 Fashion</div>
+
+<div class="category">🚗 Cars</div>
+
+<div class="category">🏠 Home</div>
+
+<div class="category">🍔 Food</div>
+
+</div>
+
+
+
+
+
+<div class="welcome">
+
+<h1>Welcome to Jupiter</h1>
+
+<p>Buy and sell easily.</p>
+
+</div>
+
+
+
+
+
+<h2 style="padding-left:15px;">
+Products
+</h2>
+
+
+
+
+<section class="products" id="products">
+
+</section>
+
+
+
+
+
+<nav>
+
+<a href="#">
+🏠<br>Home
+</a>
+
+
+<a href="#">
+💡<br>Tips
+</a>
+
+
+<a href="#">
+💬<br>Messenger
+</a>
+
+
+<a href="#">
+🛒<br>Cart
+</a>
+
+
+<a href="#">
+👤<br>My Jupiter
+</a>
+
+
+</nav>
+
+
+
+
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("jupiterProducts")) || [];
+
+
+let area = document.getElementById("products");
+
+
+products.forEach(function(product){
+
+
+area.innerHTML += `
+
+<div class="card">
+
+<h3>${product.name}</h3>
+
+<p class="price">
+$${product.price}
+</p>
+
+
+<p>
+${product.description}
+</p>
+
+
+<p class="seller">
+Seller: ${product.seller}
+</p>
+
+
+<a href="tel:${product.phone}">
+
+<button>
+📞 Contact Seller
+</button>
+
+</a>
+
+
+</div>
+
+`;
+
+
+});
+
+
+</script>
+
+
+
+
+</body>
+
+</html>
